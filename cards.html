@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>土壤地理学 · 抽认卡</title>
+<meta name="description" content="土壤地理学板块清单配套抽认卡，点击翻面、章节筛选、只看未会、会了标记、答案高亮、批注与笔记。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f1e8'/%3E%3Crect x='14' y='16' width='36' height='30' rx='5' fill='%23fffdf8' stroke='%2358694d' stroke-width='2'/%3E%3Cpath d='M22 25h20M22 32h14' stroke='%2358694d' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='45' r='9' fill='%2358694d'/%3E%3Cpath d='M43 45l3 3 5-6' fill='none' stroke='%23fffdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>:root{
+  --bg:#f6f1e8; --paper:#fffdf8; --paper-2:#fbf7ee; --ink:#30342f; --ink-2:#555a52;
+  --muted:#858076; --line:#e3dacb; --line-2:#d6cbb9; --accent:#58694d; --accent-2:#6f805f;
+  --accent-soft:#e9efe1; --gold:#a47a46; --gold-soft:#f3e8d6;
+  --shadow:0 18px 45px rgba(67,54,34,.11),0 2px 7px rgba(67,54,34,.06);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --kai:"KaiTi","STKaiti","Kaiti SC","楷体",serif;
+}
+html[data-theme="dark"]{
+  --bg:#1e211e; --paper:#282c27; --paper-2:#242822; --ink:#e9e5db; --ink-2:#c7c3b6;
+  --muted:#9d998c; --line:#3c4139; --line-2:#4a5045; --accent:#a5b995; --accent-2:#90a680;
+  --accent-soft:#333d2e; --gold:#d0ab75; --gold-soft:#3b3224;
+  --shadow:0 18px 45px rgba(0,0,0,.32),0 2px 7px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh; color:var(--ink); font-family:var(--sans);
+  background:
+    radial-gradient(1100px 520px at 8% -10%, rgba(255,252,243,.92), transparent 60%),
+    radial-gradient(900px 500px at 105% 110%, rgba(231,221,204,.62), transparent 62%),
+    var(--bg);
+  padding:26px 18px 34px;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 520px at 8% -10%, rgba(40,45,38,.95), transparent 60%),
+    radial-gradient(900px 500px at 105% 110%, rgba(25,29,24,.75), transparent 62%),
+    var(--bg);
+}
+.page{width:min(900px,100%); margin:0 auto}
+.hero{position:relative; text-align:center; padding:2px 60px 14px}
+.eyebrow{font-size:.78rem; letter-spacing:.24em; color:var(--accent); font-weight:700; text-transform:uppercase}
+.hero h1{font-family:var(--kai); font-size:clamp(2.15rem,5vw,2.9rem); line-height:1.15; margin:.28em 0 .18em; letter-spacing:.08em; font-weight:700}
+.hero .sub{margin:0 auto; color:var(--muted); font-size:.94rem; line-height:1.6}
+.theme-btn{position:absolute; right:0; top:2px; border:1px solid var(--line); background:var(--paper); color:var(--ink-2); border-radius:999px; padding:7px 12px; font:inherit; font-size:.8rem; cursor:pointer; transition:all .18s ease}
+.theme-btn:hover{border-color:var(--line-2); color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:4px auto 18px; padding:0}
+.chip{appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--ink-2); border-radius:999px; padding:7px 12px; font:inherit; font-size:.83rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; transition:all .18s ease}
+.chip:hover{border-color:var(--line-2); color:var(--ink); transform:translateY(-1px)}
+.chip .n{font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.chip.active{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.chip.active .n{color:var(--paper); opacity:.68}
+html[data-theme="dark"] .chip.active{background:var(--accent); border-color:var(--accent); color:#192016}
+html[data-theme="dark"] .chip.active .n{color:#192016}
+.deck-panel{width:100%}
+.deck-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px}
+.deck-meta{display:flex; align-items:baseline; gap:10px; min-width:0}
+.deck-label{font-weight:700; font-size:.92rem; color:var(--ink); letter-spacing:.01em}
+.pos{font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.deck-tools{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.tool-btn{appearance:none; border:1px solid var(--line); background:transparent; color:var(--ink-2); border-radius:8px; padding:6px 10px; font:inherit; font-size:.78rem; cursor:pointer; transition:all .16s ease; white-space:nowrap}
+.tool-btn:hover{border-color:var(--line-2); color:var(--ink); background:var(--paper)}
+.tool-btn[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
+html[data-theme="dark"] .tool-btn[aria-pressed="true"]{color:var(--accent-2)}
+.tool-btn.subtle{color:var(--muted)}
+.progress-row{display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.bar{flex:1; height:5px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar-fill{height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:inherit; transition:width .3s ease}
+.known-stat{font-size:.78rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.stage{perspective:1600px}
+.card{display:grid; width:100%; min-height:390px; cursor:pointer; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.78,.25,1); outline:none}
+.card:focus-visible .face{box-shadow:0 0 0 3px var(--accent-soft), var(--shadow)}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1; min-height:390px; display:flex; flex-direction:column; padding:26px 34px 20px; border:1px solid var(--line); border-radius:18px; background:var(--paper); box-shadow:var(--shadow); backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateY(0deg); position:relative; overflow:hidden}
+.face::before{content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,var(--accent),var(--gold),transparent 90%); opacity:.8}
+.back{transform:rotateY(180deg); background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+.face-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap; min-height:24px}
+.badge{font-size:.74rem; font-weight:700; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:3px 9px; letter-spacing:.02em}
+.entry{font-size:.8rem; color:var(--muted); overflow-wrap:anywhere}
+.answer-tag{font-size:.72rem; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:1px 7px; margin-left:0}
+.tag-group{margin-left:auto; display:inline-flex; align-items:center; gap:6px; flex-shrink:0}
+.known-tag{font-size:.72rem; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:1px 7px; margin-left:auto; display:none}
+.card.is-known .known-tag{display:inline-block}
+.note-flag{font-size:.72rem; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:1px 7px; white-space:nowrap}
+.note-flag[hidden]{display:none}
+.front .note-flag{margin-left:auto}
+.front .note-flag:not([hidden]) + .known-tag{margin-left:0}
+.note-btn{appearance:none; border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2); border-radius:999px; padding:2px 9px; font:inherit; font-size:.72rem; cursor:pointer; transition:all .16s ease; white-space:nowrap}
+.note-btn:hover{border-color:var(--accent); color:var(--accent)}
+.note-btn.has-note{background:var(--gold-soft); border-color:var(--gold); color:var(--gold); font-weight:700}
+html[data-theme="dark"] .note-btn.has-note{color:var(--gold)}
+.a-mark{padding:.08em 0; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; cursor:pointer; color:inherit}
+.a-mark.yellow{background:rgba(244,208,96,.48)}
+.a-mark.green{background:rgba(183,210,142,.5)}
+.a-mark.blue{background:rgba(158,201,226,.48)}
+.a-mark.note{background:transparent; border-bottom:2px dotted var(--gold); border-radius:0; padding:.02em 0}
+.a-mark.has-note{border-bottom:2px dotted var(--gold)}
+html[data-theme="dark"] .a-mark.yellow{background:rgba(244,208,96,.27)}
+html[data-theme="dark"] .a-mark.green{background:rgba(183,210,142,.28)}
+html[data-theme="dark"] .a-mark.blue{background:rgba(158,201,226,.27)}
+.a-mark:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.mark-bar{position:fixed; z-index:220; display:flex; align-items:center; gap:4px; background:var(--paper); border:1px solid var(--line-2); border-radius:999px; padding:5px; box-shadow:var(--shadow); transform:translateX(-50%); white-space:nowrap}
+.mark-bar[hidden]{display:none}
+.mark-btn{appearance:none; border:1px solid transparent; background:transparent; border-radius:999px; padding:5px 9px; font:inherit; font-size:.76rem; color:var(--ink-2); cursor:pointer; white-space:nowrap}
+.mark-btn:hover{border-color:var(--line-2); background:var(--paper-2)}
+.mark-btn.mark-swatch{width:18px; height:18px; padding:0; border:1px solid var(--line-2)}
+.mark-btn.mark-swatch.yellow{background:#f2d264}
+.mark-btn.mark-swatch.green{background:#b7d28e}
+.mark-btn.mark-swatch.blue{background:#9ec9e2}
+.mark-btn.write-note{font-weight:700; color:var(--accent)}
+.note-scrim{position:fixed; inset:0; z-index:260; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(25,27,22,.4)}
+.note-scrim[hidden]{display:none}
+.note-modal{width:min(470px,100%); max-height:calc(100vh - 36px); overflow:auto; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; box-shadow:var(--shadow)}
+.note-modal h2{margin:0 0 10px; font-family:var(--kai); font-size:1.22rem; letter-spacing:.02em}
+.note-quote{margin:0 0 10px; padding:8px 10px; background:var(--paper-2); border-left:3px solid var(--gold); border-radius:6px; color:var(--ink-2); font-size:.86rem; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere}
+.note-quote[hidden]{display:none}
+#noteText{display:block; width:100%; min-height:112px; resize:vertical; border:1px solid var(--line-2); border-radius:8px; background:var(--paper-2); color:var(--ink); padding:10px 11px; font:inherit; font-size:.92rem; line-height:1.7}
+#noteText:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+.note-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px}
+.note-actions .spacer{flex:1}
+.note-actions .tool-btn{padding:7px 13px; font-size:.82rem}
+.note-actions .tool-btn.primary{background:var(--accent); border-color:var(--accent); color:#fffdf8; font-weight:700}
+html[data-theme="dark"] .note-actions .tool-btn.primary{color:#192016}
+.note-actions .tool-btn.danger{color:#a15a45}
+html[data-theme="dark"] .note-actions .tool-btn.danger{color:#e0a38e}
+.card-toast{position:fixed; left:50%; bottom:24px; z-index:300; transform:translate(-50%,8px); opacity:0; pointer-events:none; background:var(--ink); color:var(--paper); border-radius:999px; padding:8px 15px; font-size:.8rem; box-shadow:var(--shadow); transition:opacity .18s ease, transform .18s ease}
+.card-toast.show{opacity:1; transform:translate(-50%,0)}
+.front .question{flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-family:var(--kai); font-size:clamp(1.32rem,2.8vw,1.72rem); line-height:1.7; font-weight:700; letter-spacing:.015em; padding:18px 8px 12px; overflow-wrap:anywhere}
+.back-q{font-size:.9rem; color:var(--muted); line-height:1.65; padding:14px 0 12px; border-bottom:1px dashed var(--line); margin-bottom:14px}
+.back-q::before{content:"问"; display:inline-block; font-size:.7rem; border:1px solid var(--line-2); border-radius:4px; padding:0 4px; margin-right:7px; color:var(--muted); vertical-align:1px}
+.answer{flex:1; overflow-wrap:anywhere}
+.a-line{margin:0 0 .48em; font-size:1rem; line-height:1.85; color:var(--ink); position:relative; padding-left:1.15em}
+.a-line::before{content:""; position:absolute; left:.1em; top:.82em; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:.7}
+.a-line:last-child{margin-bottom:0}
+.a-key{font-weight:700; color:var(--accent)}
+html[data-theme="dark"] .a-key{color:var(--accent-2)}
+.face-foot{margin-top:12px; padding-top:10px; font-size:.76rem; color:var(--muted); text-align:center; flex-shrink:0}
+kbd{font-family:var(--sans); font-size:.72em; border:1px solid var(--line-2); background:var(--paper-2); border-radius:4px; padding:1px 5px; color:var(--ink-2)}
+.empty{min-height:390px; border:1px dashed var(--line-2); border-radius:18px; background:var(--paper-2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:30px 20px}
+.empty[hidden]{display:none}
+.empty h2{font-family:var(--kai); margin:0; font-size:1.55rem; font-weight:700}
+.empty p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.7}
+.empty-actions{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px}
+.controls{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:16px}
+.nav-btn{appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--ink-2); border-radius:10px; padding:10px 16px; font:inherit; font-size:.88rem; cursor:pointer; transition:all .16s ease; min-width:104px}
+.nav-btn:hover:not(:disabled){border-color:var(--line-2); color:var(--ink); transform:translateY(-1px)}
+.nav-btn:disabled{opacity:.4; cursor:not-allowed}
+.nav-btn.primary{background:var(--accent); border-color:var(--accent); color:#fffdf8; font-weight:700; min-width:128px}
+html[data-theme="dark"] .nav-btn.primary{color:#192016}
+.nav-btn.primary kbd{border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.15); color:inherit}
+html[data-theme="dark"] .nav-btn.primary kbd{border-color:rgba(0,0,0,.25); background:rgba(0,0,0,.1); color:inherit}
+.nav-btn.primary:hover:not(:disabled){background:var(--accent-2); border-color:var(--accent-2); color:#fffdf8}
+.mark-row{display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:12px}
+.known-btn{appearance:none; border:1px solid var(--line-2); background:transparent; color:var(--ink-2); border-radius:999px; padding:8px 18px; font:inherit; font-size:.84rem; cursor:pointer; transition:all .16s ease}
+.known-btn:hover{border-color:var(--accent); color:var(--accent)}
+.known-btn[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700}
+html[data-theme="dark"] .known-btn[aria-pressed="true"]{color:var(--accent-2)}
+.known-btn:disabled{opacity:.4; cursor:not-allowed}
+.shortcut-hint{font-size:.76rem; color:var(--muted); white-space:nowrap}
+.foot{margin:22px auto 0; text-align:center; font-size:.74rem; color:var(--muted); letter-spacing:.04em}
+@media (max-width:680px){
+  body{padding:18px 14px 28px}
+  .hero{padding:2px 42px 10px}
+  .hero .sub{font-size:.86rem}
+  .theme-btn{padding:5px 9px; font-size:.74rem}
+  .chips{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; gap:6px; margin:2px -4px 14px; padding:4px 4px 6px; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{font-size:.78rem; padding:6px 10px; flex:0 0 auto}
+  .deck-top{align-items:flex-start}
+  .deck-tools{gap:5px}
+  .tool-btn{font-size:.74rem; padding:5px 8px}
+  .progress-row{margin-bottom:12px}
+  .card,.face{min-height:372px}
+  .face{padding:22px 20px 16px; border-radius:16px}
+  .entry{font-size:.74rem; max-width:100%}
+  .front .question{font-size:clamp(1.18rem,5.4vw,1.42rem); padding:14px 2px 10px}
+  .back-q{font-size:.83rem; padding:12px 0 10px; margin-bottom:12px}
+  .a-line{font-size:.93rem; line-height:1.8; margin-bottom:.42em}
+  .note-scrim{padding:12px}
+  .note-modal{padding:16px 14px 12px}
+  .controls{gap:7px; margin-top:14px}
+  .nav-btn{flex:1; min-width:0; padding:9px 6px; font-size:.82rem}
+  .nav-btn.primary{min-width:0}
+  .nav-btn kbd{display:none}
+  .mark-row{gap:8px; margin-top:10px}
+  .shortcut-hint{display:none}
+  .empty{min-height:360px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card{transition:none}
+  .chip,.tool-btn,.nav-btn,.known-btn{transition:none}
+}</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <button id="themeBtn" class="theme-btn" type="button">深色模式</button>
+    <div class="eyebrow">土壤地理学 · 板块清单</div>
+    <h1>抽认卡</h1>
+    <p class="sub">点击卡片翻面，先回想再看答案 · 选中答案可高亮或写批注 · 共 169 张</p>
+  </header>
+
+  <nav id="chapters" class="chips" aria-label="章节筛选"></nav>
+
+  <section class="deck-panel" aria-label="抽认卡牌堆">
+    <div class="deck-top">
+      <div class="deck-meta">
+        <span id="deckLabel" class="deck-label">全部卡片</span>
+        <span id="posText" class="pos">第 1 / 169 张</span>
+      </div>
+      <div class="deck-tools">
+        <button id="shuffleBtn" class="tool-btn" type="button">打乱顺序</button>
+        <button id="unknownBtn" class="tool-btn" type="button" aria-pressed="false">只看未会</button>
+        <button id="resetBtn" class="tool-btn subtle" type="button">重置已会</button>
+      </div>
+    </div>
+    <div class="progress-row">
+      <div class="bar" aria-hidden="true"><div id="barFill" class="bar-fill"></div></div>
+      <span id="knownStat" class="known-stat">已会 0 / 169</span>
+    </div>
+
+    <div id="cardStage" class="stage">
+      <div id="card" class="card" role="button" tabindex="0" aria-label="抽认卡">
+        <div class="face front">
+          <div class="face-top">
+            <span id="frontCh" class="badge"></span>
+            <span id="frontEntry" class="entry"></span>
+            <span id="frontNoteFlag" class="note-flag" hidden>有笔记</span>
+            <span class="known-tag">已会</span>
+          </div>
+          <div id="frontQ" class="question"></div>
+          <div class="face-foot">点击卡片或按 <kbd>空格</kbd> 翻面</div>
+        </div>
+        <div class="face back">
+          <div class="face-top">
+            <span id="backCh" class="badge"></span>
+            <span id="backEntry" class="entry"></span>
+            <span class="tag-group">
+              <span class="answer-tag">答案</span>
+              <button id="noteBtn" class="note-btn" type="button" aria-label="给本张答案写笔记">笔记</button>
+            </span>
+          </div>
+          <div id="backQ" class="back-q"></div>
+          <div id="answer" class="answer"></div>
+          <div class="face-foot">点击卡片空白处或按 <kbd>空格</kbd> 翻回问题 · 选中答案可做标注</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty" hidden></div>
+
+    <div class="controls">
+      <button id="prevBtn" class="nav-btn" type="button">‹ 上一张</button>
+      <button id="flipBtn" class="nav-btn primary" type="button">翻面 <kbd>空格</kbd></button>
+      <button id="nextBtn" class="nav-btn" type="button">下一张 ›</button>
+    </div>
+    <div class="mark-row">
+      <button id="knownBtn" class="known-btn" type="button" aria-pressed="false">标记为会了</button>
+      <span class="shortcut-hint"><kbd>←</kbd> <kbd>→</kbd> 切换 · <kbd>空格</kbd> 翻面</span>
+    </div>
+  </section>
+
+  <footer class="foot">内容来自《土壤地理学》板块清单 · 共 169 张卡</footer>
+</div>
+<div id="markBar" class="mark-bar" role="toolbar" aria-label="答案标注工具" hidden>
+  <button type="button" class="mark-btn mark-swatch yellow" data-color="yellow" title="黄色高亮" aria-label="黄色高亮"></button>
+  <button type="button" class="mark-btn mark-swatch green" data-color="green" title="绿色高亮" aria-label="绿色高亮"></button>
+  <button type="button" class="mark-btn mark-swatch blue" data-color="blue" title="蓝色高亮" aria-label="蓝色高亮"></button>
+  <button type="button" id="markNoteBtn" class="mark-btn write-note" title="给选中文字写批注">写批注</button>
+</div>
+<div id="noteScrim" class="note-scrim" hidden>
+  <div id="noteModal" class="note-modal" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <h2 id="noteTitle">答案笔记</h2>
+    <blockquote id="noteQuote" class="note-quote" hidden></blockquote>
+    <textarea id="noteText" placeholder="写下记忆提示、易错点或联想…"></textarea>
+    <div class="note-actions">
+      <button id="noteDelete" class="tool-btn danger" type="button" hidden>删除标注</button>
+      <span class="spacer"></span>
+      <button id="noteCancel" class="tool-btn" type="button">取消</button>
+      <button id="noteSave" class="tool-btn primary" type="button">保存</button>
+    </div>
+  </div>
+</div>
+<div id="cardToast" class="card-toast" role="status" aria-live="polite"></div>
+<script>
+window.__CARDS_DATA__ = {"chapters":["第一章 物质组成","第二章 物理性质","第三章 化学性质","第四章 土壤形成","第五章 土壤分类","第六章 类型与分布","第七章 贯穿主线","附录 核心名词速记"],"cards":[{"id":"card-001","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"元素与原生矿物","q":"地壳中含量最高的四种元素是什么？约占地壳质量的多少？","a":["氧、硅、铝、铁，约占地壳质量的 88.7%"]},{"id":"card-002","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"元素与原生矿物","q":"土壤中哪两种元素的含量明显高于地壳平均含量？","a":["碳、氮"]},{"id":"card-003","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"元素与原生矿物","q":"什么是原生矿物？常见有哪些？","a":["岩石仅经物理风化、化学成分与晶体结构均未改变的成岩矿物","常见有石英、长石、云母、辉石、角闪石、橄榄石"]},{"id":"card-004","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"元素与原生矿物","q":"常见矿物的抗风化能力由强到弱如何排序？","a":["石英＞白云母＞正长石＞斜长石＞黑云母＞角闪石＞辉石＞橄榄石"]},{"id":"card-005","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"次生矿物与黏土矿物","q":"什么是次生矿物？它是什么的主要组成部分？","a":["原生矿物经化学风化分解后重新合成的新矿物","是黏粒的主要组成部分"]},{"id":"card-006","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"次生矿物与黏土矿物","q":"层状硅酸盐矿物主要包括哪些？","a":["高岭石、蒙脱石、伊利石（水云母）、绿泥石等"]},{"id":"card-007","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"次生矿物与黏土矿物","q":"铁铝氧化物包括哪些？在红壤中有什么作用？","a":["赤铁矿、针铁矿、三水铝石","是红壤胶体重要成分和可变电荷载体，强烈固定磷酸根"]},{"id":"card-008","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"次生矿物与黏土矿物","q":"简单盐类多见于什么地区？","a":["多见于干旱区土壤"]},{"id":"card-009","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"黏土矿物对比与同晶替代","q":"什么是同晶替代？它为什么会带来永久负电荷？","a":["矿物结晶时电性相同、半径相近的离子互相替换而晶格不变的现象","替代后正电荷不足，产生永久负电荷"]},{"id":"card-010","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"黏土矿物对比与同晶替代","q":"高岭石的晶层类型、阳离子交换量、胀缩性和主要分布是什么？","a":["1:1 型","阳离子交换量约 3—15","胀缩性弱","主要分布在南方热带、亚热带红壤中"]},{"id":"card-011","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"黏土矿物对比与同晶替代","q":"蒙脱石的晶层类型、阳离子交换量、胀缩性和主要分布是什么？","a":["2:1 型膨胀型","阳离子交换量约 80—120","胀缩性强","主要分布在东北、华北和西北"]},{"id":"card-012","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"黏土矿物对比与同晶替代","q":"伊利石的晶层类型、阳离子交换量、胀缩性和主要分布是什么？","a":["2:1 型非膨胀型","阳离子交换量约 15—60","胀缩性中等","主要分布在华北及半干旱区"]},{"id":"card-013","ch":"第一章 物质组成","sec":"第一节 土壤矿物质","entry":"黏土矿物对比与同晶替代","q":"黏土矿物自北向南的递变序列是什么？","a":["云母→伊利石→蛭石→蒙脱石→高岭石→铁铝氧化物"]},{"id":"card-014","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"来源、含量与组成","q":"什么是土壤有机质？它在土壤中有什么地位？","a":["土壤中所有含碳有机化合物的总称","是土壤肥力的重要物质基础"]},{"id":"card-015","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"来源、含量与组成","q":"有机质土壤与矿质土壤以什么含量为界？","a":["以 20% 为界","高于 20% 为有机质土壤，低于 20% 为矿质土壤"]},{"id":"card-016","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"来源、含量与组成","q":"土壤有机质常见分级及各含量范围是什么？","a":["极丰富＞4%","丰富 3%—4%","中等 1%—3%","缺乏 0.1%—1.0%","极缺乏＜0.6%"]},{"id":"card-017","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"来源、含量与组成","q":"腐殖质平均含碳、含氮和碳氮比约为多少？土壤有机质与有机碳的换算关系是什么？","a":["含碳约 58%、含氮约 5.6%，碳氮比约 10:1—12:1","土壤有机质含量＝土壤有机碳含量×1.724"]},{"id":"card-018","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"转化与腐殖质","q":"什么是矿质化过程？最重要的转化途径是哪一种？","a":["复杂有机物在微生物作用下分解为二氧化碳、水、氨和矿质养分等简单无机化合物并释放能量的过程","微生物转化是最重要、最积极的途径"]},{"id":"card-019","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"转化与腐殖质","q":"什么是腐殖化过程？分为哪三个阶段？","a":["简单有机化合物经微生物代谢、合成、聚合，转化为更复杂稳定腐殖质的过程","分三阶段：植物残体分解产生简单有机物、微生物代谢增殖、多酚等氧化缩合"]},{"id":"card-020","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"转化与腐殖质","q":"有机残体中的碳主要去向如何？微生物同化效率约为多少？","a":["约三分之二以上的碳以二氧化碳形式通过呼吸损失","微生物同化效率约三分之一"]},{"id":"card-021","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"转化与腐殖质","q":"腐殖化系数在旱地和水田约为多少？","a":["旱地约 0.20—0.30，水田约 0.25—0.40"]},{"id":"card-022","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"转化与腐殖质","q":"矿质化系数在旱地和水田约为多少？","a":["旱地约 0.50—0.70，水田约 0.40—0.50"]},{"id":"card-023","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"影响因素与调控","q":"温度如何影响有机质分解？","a":["0—35℃随温度升高分解增强","每升高 10℃速率约提高 2—3 倍","25—35℃最旺盛"]},{"id":"card-024","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"影响因素与调控","q":"水分与通气条件如何影响有机质转化？最适湿度是多少？","a":["好气矿化快","嫌气分解慢、利于腐殖质合成","最适湿度约为田间持水量的 60%—80%"]},{"id":"card-025","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"影响因素与调控","q":"植物残体、微生物和适宜分解的碳氮比各约为多少？碳氮比大于 25:1 时应如何处理？","a":["植物残体平均约 40:1，微生物约 8:1，适宜分解的碳氮比约为 25:1","大于 25:1 时微生物争氮，应配施氮肥"]},{"id":"card-026","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"影响因素与调控","q":"腐殖质如何分组？各组的名称和颜色是什么？","a":["稀氢氧化钠溶液浸提后酸化，褐色沉淀为胡敏酸，黄色溶液为富里酸，黑色残渣为胡敏素"]},{"id":"card-027","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"影响因素与调控","q":"胡敏酸与富里酸在颜色、分子大小、溶解性和酸性强弱上有什么差异？","a":["胡敏酸：褐色较深、分子较大、溶于碱不溶于酸和水、酸性较弱","富里酸：淡黄色较浅、分子较小、溶于水、酸、碱、酸性较强"]},{"id":"card-028","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"影响因素与调控","q":"腐殖质对土壤有哪些作用？","a":["提供养分、促进植物生长、改善物理性质、提高保肥与缓冲能力、活化磷素、降低或延缓重金属污染"]},{"id":"card-029","ch":"第一章 物质组成","sec":"第二节 土壤有机质","entry":"影响因素与调控","q":"有机质管理应协调什么？措施包括哪些？","a":["协调矿质化与腐殖化","措施包括施用有机肥、种植绿肥、秸秆还田、调节碳氮比和水分、免耕少耕与覆盖等"]},{"id":"card-030","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"质地与结构","q":"土粒由粗到细如何排列？土壤质地按什么划分？","a":["石砾、砂粒、粉粒、黏粒","按各级土粒重量百分组成划分"]},{"id":"card-031","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"质地与结构","q":"砂质土、黏质土、壤质土的主要特点分别是什么？","a":["砂质土通气透水快、升温快，属热性土，保水保肥差","黏质土保水保肥强，但通气差、升温慢，属冷性土","壤质土水、气、热、肥协调，是农业生产最理想的质地"]},{"id":"card-032","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"质地与结构","q":"红壤为什么“黏而不肥”？","a":["黏粒高但以高岭石和铁铝氧化物为主，可变电荷为主、负电荷少","酸性条件下铁铝氧化物可带正电排斥钾、钙、镁，因此“黏而不肥”"]},{"id":"card-033","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"质地与结构","q":"常见土壤结构体有哪几种？柱状/棱柱状、片状、块状各多见于什么部位？","a":["块状、片状、柱状、棱柱状、团粒状","柱状、棱柱状多见于碱化层","片状多见于犁底层或灰化层","块状多见于结构退化的耕作层"]},{"id":"card-034","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"质地与结构","q":"团粒结构体的形状、直径和优势是什么？形成需要哪两个条件？","a":["近似球形，直径约 0.25—10 毫米，是旱地最理想的结构体","需要胶结物质和成型动力两个条件"]},{"id":"card-035","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"孔性与土壤水","q":"土壤比重和容重分别是什么？矿质土壤比重约多少？","a":["比重：单位体积固体土粒（不含孔隙）的烘干重量，矿质土壤约 2.65","容重：单位体积原状烘干土壤（包含孔隙）的重量，容重越大越紧实"]},{"id":"card-036","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"孔性与土壤水","q":"总孔隙度如何推算？三类孔隙是什么？","a":["由比重和容重推算","非活性孔隙、毛管孔隙、通气孔隙"]},{"id":"card-037","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"孔性与土壤水","q":"黏质土、砂质土、理想耕层的孔隙特点分别是什么？","a":["黏质土总孔隙度最大但细小孔隙多、通气差","砂质土总孔隙度小、通气孔隙多但漏水漏肥","理想耕层总孔隙度在 50% 以上"]},{"id":"card-038","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"孔性与土壤水","q":"四种土壤水分形态及其植物利用特点是什么？","a":["吸湿水：植物完全不能利用","膜状水：利用一部分且极慢","毛管水：植物吸水主要来源","重力水：短期可利用，长期滞留渍水缺氧"]},{"id":"card-039","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"孔性与土壤水","q":"毛管悬着水与毛管上升水有什么区别？毛管悬着水的上限是什么？","a":["毛管悬着水与地下水不相连，是旱地主要供水形式，上限为田间持水量","毛管上升水与地下水位相连"]},{"id":"card-040","ch":"第二章 物理性质","sec":"第一节 质地、结构与孔性","entry":"孔性与土壤水","q":"凋萎系数和田间持水量分别是什么？有效水范围如何计算？","a":["凋萎系数是有效水下限，田间持水量是有效水上限","有效水范围＝田间持水量－凋萎系数"]},{"id":"card-041","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"土壤胶体","q":"什么是土壤胶体？分为哪三类？","a":["粒径 1—100 纳米范围内的细小颗粒","无机胶体、有机胶体、有机—无机复合胶体"]},{"id":"card-042","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"土壤胶体","q":"自然土壤多数以什么胶体存在？它有什么特点？","a":["有机—无机复合胶体，稳定性最好、保肥能力最强"]},{"id":"card-043","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"土壤胶体","q":"土壤胶体的两大基本特性是什么？","a":["比表面积巨大、表面能够带电"]},{"id":"card-044","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"土壤胶体","q":"永久电荷来自哪里？是否受酸碱度影响？主要载体是什么？","a":["来自晶格内部的同晶替代，不随酸碱度变化","主要载体是 2:1 型黏土矿物"]},{"id":"card-045","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"土壤胶体","q":"可变电荷来自哪里？受什么影响？主要载体是什么？","a":["来自表面羟基的解离或质子化，随酸碱度变化","主要载体是高岭石和铁铝氧化物"]},{"id":"card-046","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"土壤胶体","q":"钠离子饱和胶体和钙、镁、铝离子饱和胶体分别有什么表现？碱土和盐土对应什么现象？","a":["钠离子饱和的胶体易分散成溶胶","钙、镁、铝离子饱和的胶体易凝聚成凝胶","碱土易分散、板结","盐土易絮凝成块"]},{"id":"card-047","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"阳离子交换作用","q":"什么是阳离子交换作用？","a":["土壤胶体表面吸附的阳离子与土壤溶液中的阳离子互相交换位置"]},{"id":"card-048","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"阳离子交换作用","q":"阳离子交换作用有哪三大特点？等价交换按什么计算？","a":["可逆性、等价交换、受质量作用定律支配","等价交换按电荷数而不是离子个数"]},{"id":"card-049","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"阳离子交换作用","q":"阳离子交换力由强到弱如何排序？一般规律是什么？","a":["铁离子＞铝离子＞氢离子＞钙离子＞镁离子＞钾离子≈铵根离子＞钠离子","离子价数越高、同价离子水化半径越小，交换力越强"]},{"id":"card-050","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"阳离子交换作用","q":"什么是阳离子交换量？影响因素有哪些？","a":["每千克干土所能吸附的全部交换性阳离子的厘摩尔电荷数","胶体类型（蒙脱石＞伊利石＞高岭石）、质地（黏质土＞壤质土＞砂质土）、酸碱度（升高时可变电荷增多）"]},{"id":"card-051","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"阳离子交换作用","q":"盐基离子包括哪四种？不包括哪些离子？","a":["钙、镁、钾、钠四种","不包括氢离子和铝离子"]},{"id":"card-052","ch":"第三章 化学性质","sec":"第一节 胶体与阳离子交换","entry":"阳离子交换作用","q":"盐基饱和度如何计算？红壤、黑土和黑钙土的盐基饱和度特点是什么？","a":["盐基离子占阳离子交换量的百分比","红壤盐基饱和度低","黑土、黑钙土接近饱和"]},{"id":"card-053","ch":"第三章 化学性质","sec":"第二节 土壤酸碱性","entry":"酸度类型与分级","q":"什么是活性酸？有什么特点？","a":["土壤溶液中游离氢离子所表现的酸度，用酸碱度表示，数量少但直接危害根系"]},{"id":"card-054","ch":"第三章 化学性质","sec":"第二节 土壤酸碱性","entry":"酸度类型与分级","q":"什么是潜性酸？包括哪两类？在土壤酸度中占什么地位？","a":["吸附在胶体表面的氢离子和铝离子所代表的酸度，数量大，是土壤酸度的主体","包括交换性酸和水解性酸"]},{"id":"card-055","ch":"第三章 化学性质","sec":"第二节 土壤酸碱性","entry":"酸度类型与分级","q":"红壤为什么表现为铝致酸？为什么施石灰有效？","a":["盐基离子大量淋失，胶体吸附位被铝离子占据，铝离子水解产生氢离子而致酸","这是施用石灰改良有效的原因"]},{"id":"card-056","ch":"第三章 化学性质","sec":"第二节 土壤酸碱性","entry":"酸度类型与分级","q":"酸碱度分级中强酸性、酸性、中性、碱性各对应什么范围？","a":["强酸性＜5.0","酸性 5.0—6.5","中性 6.5—7.5","碱性＞7.5"]},{"id":"card-057","ch":"第三章 化学性质","sec":"第二节 土壤酸碱性","entry":"过酸危害与改良","q":"过酸对土壤和植物有哪三大危害？","a":["抑制有益微生物活动，使有机质矿化变慢","提高铝、锰活性，毒害根系","降低钙、镁、磷的有效性，磷易被铁铝固定"]},{"id":"card-058","ch":"第三章 化学性质","sec":"第二节 土壤酸碱性","entry":"过酸危害与改良","q":"酸性土壤如何改良？","a":["施用石灰中和土壤酸度，配合增施有机肥提高土壤缓冲能力"]},{"id":"card-059","ch":"第四章 土壤形成","sec":"第一节 风化与物质循环","entry":"风化作用与产物","q":"什么是风化作用？其产物构成什么？","a":["地表岩石在大气、水、温度变化和生物作用下发生崩解、分解的过程","产物构成成土母质"]},{"id":"card-060","ch":"第四章 土壤形成","sec":"第一节 风化与物质循环","entry":"风化作用与产物","q":"抗风化能力由强到弱如何排序？哪些岩石更易风化？","a":["石英＞白云母＞正长石＞斜长石＞黑云母＞角闪石＞辉石＞橄榄石","深色矿物、结晶早矿物、粗粒疏松多孔岩石更易风化"]},{"id":"card-061","ch":"第四章 土壤形成","sec":"第一节 风化与物质循环","entry":"风化作用与产物","q":"风化产物有哪三类？母质决定土壤哪些初始性质？","a":["原生矿物、次生矿物和可溶性矿质养分三类，共同构成成土母质","母质决定土壤初始质地、矿物组成、酸碱性和盐基状况"]},{"id":"card-062","ch":"第四章 土壤形成","sec":"第一节 风化与物质循环","entry":"两大物质循环","q":"什么是地质大循环？其特点和作用是什么？","a":["岩石风化后产物被搬运到海洋沉积成岩，再由地壳抬升出露地表重新风化","周期漫长、范围广大，养分总体淋失，为土壤准备成土母质"]},{"id":"card-063","ch":"第四章 土壤形成","sec":"第一节 风化与物质循环","entry":"两大物质循环","q":"什么是生物小循环？其作用是什么？","a":["生物吸收矿质养分构成有机体，残体矿化后养分释放归还土壤","实现矿质养分富集、有机质积累，是土壤肥力形成的关键"]},{"id":"card-064","ch":"第四章 土壤形成","sec":"第一节 风化与物质循环","entry":"两大物质循环","q":"土壤形成的实质是什么？两大循环如何相互制约？","a":["地质大循环与生物小循环矛盾统一","前者分散淋失，后者集中富集，二者同时进行、相互制约"]},{"id":"card-065","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"五大成土因素","q":"母质在土壤形成中起什么作用？","a":["土壤形成的物质基础，决定初始质地、矿物组成、酸碱性和盐基状况"]},{"id":"card-066","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"五大成土因素","q":"气候在土壤形成中起什么作用？","a":["土壤形成的主导因素，通过水热条件控制风化、淋溶和有机质分解积累，是土壤地带性分布的主导力量"]},{"id":"card-067","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"五大成土因素","q":"生物在土壤形成中起什么作用？","a":["土壤形成中最活跃的因素，驱动有机质积累和矿质养分富集，决定腐殖质层发育程度，区分森林土壤和草原土壤"]},{"id":"card-068","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"五大成土因素","q":"地形在土壤形成中起什么作用？","a":["不直接提供物质和能量，但重新分配地表水热条件和母质物质"]},{"id":"card-069","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"五大成土因素","q":"时间如何影响土壤发育？绝对年龄和相对年龄分别指什么？","a":["决定土壤发育程度","绝对年龄：母质出露以来经历的总时长","相对年龄：土壤发育的成熟程度"]},{"id":"card-070","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"腐殖化过程的环境条件、特征土层和代表土壤是什么？","a":["冷湿或半湿润草原草甸环境","形成腐殖质层","代表黑土、黑钙土、栗钙土"]},{"id":"card-071","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"黏化过程的环境条件、特征土层和代表土壤是什么？","a":["暖温带至亚热带湿润地区","形成黏化层","代表棕壤、褐土、红壤"]},{"id":"card-072","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"钙化过程的环境条件、特征土层和代表土壤是什么？","a":["干旱、半干旱草原地区淋溶较弱","碳酸钙在剖面中下部聚集形成钙积层","代表黑钙土、栗钙土、棕钙土、灰钙土"]},{"id":"card-073","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"盐渍化过程的环境条件、特征土层和代表土壤是什么？","a":["干旱区低洼地蒸发量大于降水量","可溶性盐随毛管水上升并在表层积累形成盐积层","代表盐土、碱土"]},{"id":"card-074","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"灰化过程的环境条件、特征土层和代表土壤是什么？","a":["寒温带针叶林下冷湿","有机酸螯合淋溶铁铝，二氧化硅残留上层，形成漂白层和灰化淀积层","代表灰化土"]},{"id":"card-075","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"富铝化过程的环境条件、特征土层和代表土壤是什么？","a":["热带、亚热带高温多雨","盐基离子和硅酸大量淋失，铁铝氧化物相对富集，形成铁铝淀积层","代表红壤、黄壤、赤红壤、砖红壤"]},{"id":"card-076","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"潜育化过程的环境条件、特征土层和代表土壤是什么？","a":["长期积水的低洼地","土体持续还原，铁锰还原迁移，土体青灰色，形成潜育层","代表沼泽土及潮土底部"]},{"id":"card-077","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"潴育化过程的环境条件、特征土层和代表土壤是什么？","a":["干湿交替、地下水位周期性升降","铁锰反复氧化还原形成锈纹锈斑和铁锰结核，形成潴育层","代表潮土、草甸土、水稻土"]},{"id":"card-078","ch":"第四章 土壤形成","sec":"第二节 五大因素与八大过程","entry":"八大成土过程","q":"如何辨析潜育化与潴育化？","a":["潜育化是“一直淹”，青灰色、无锈斑","潴育化是“时淹时干”，锈纹锈斑明显"]},{"id":"card-079","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"剖面发生层","q":"O 层是什么？","a":["O：枯落物层，由未分解和半分解的凋落物组成"]},{"id":"card-080","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"剖面发生层","q":"A 层是什么？","a":["A：腐殖质层，又叫表土层，含大量腐殖质"]},{"id":"card-081","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"剖面发生层","q":"E 层是什么？","a":["E：淋溶层"]},{"id":"card-082","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"剖面发生层","q":"B 层是什么？","a":["B：淀积层，又叫心土层，表层物质淋溶至此层淀积"]},{"id":"card-083","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"剖面发生层","q":"C 层是什么？","a":["C：母质层，以风化岩石为主"]},{"id":"card-084","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"剖面发生层","q":"R 层是什么？","a":["R：母岩层，未风化的坚硬岩石"]},{"id":"card-085","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"发育程度与分类思路","q":"真正发育的土壤至少要有哪个层？没有 B 层说明什么？","a":["至少要有 A 层","剖面中没有 B 层说明发育尚浅，属于初育土或新成土"]},{"id":"card-086","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"发育程度与分类思路","q":"土壤发生分类的依据和代表是什么？","a":["以成土过程为依据，偏定性或半定量","代表为中国土壤发生分类"]},{"id":"card-087","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"发育程度与分类思路","q":"土壤系统分类的依据和代表是什么？","a":["以诊断层和诊断特性为依据，依靠定量指标判定","代表为美国土壤系统分类与中国土壤系统分类"]},{"id":"card-088","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"七级体系与发生分类","q":"中国土壤发生分类由高到低有哪七级？如何分为高级、低级单元？重点记什么？","a":["土纲、亚纲、土类、亚类、土属、土种、变种","前四级为高级单元，后三级为低级单元","高级单元重点记土类，低级单元重点记土种"]},{"id":"card-089","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"七级体系与发生分类","q":"土纲和亚纲的划分依据分别是什么？","a":["土纲依据主要成土过程划分","亚纲依据水热等重大差异续分"]},{"id":"card-090","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"七级体系与发生分类","q":"土类划分的五条依据是什么？","a":["生态地理区域、成土过程与地球化学规律、特征土层或组合、主导与附加过程综合、理化肥力与改良方向一致"]},{"id":"card-091","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"七级体系与发生分类","q":"亚类、土属、土种、变种分别依据什么划分？","a":["亚类：体现附加成土过程强度","土属：由地方性因素划分","土种：母质相同前提下按剖面构型与发育程度划分","变种：反映表层微小差异"]},{"id":"card-092","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"系统分类与诊断层","q":"诊断层和诊断特性有什么区别？","a":["诊断层：用于识别土壤类型、性质上有定量规定的特定土层","诊断特性：不是土层，而是有定量规定的土壤性质，可出现在剖面任何部位"]},{"id":"card-093","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"系统分类与诊断层","q":"美国和中国土壤系统分类由高到低各分几级？基层单元是什么？","a":["美国：土纲、亚纲、大土类、亚类、土族、土系","中国：土纲、亚纲、土类、亚类、土族、土系","基层单元都是土系"]},{"id":"card-094","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"系统分类与诊断层","q":"中国土壤系统分类的依据和三个中国特色土纲是什么？","a":["依据诊断层和诊断特性，定量化并与国际接轨","中国特色土纲：人为土、盐成土、富铁土"]},{"id":"card-095","ch":"第五章 土壤分类","sec":"第一节 剖面发生层与分类体系","entry":"系统分类与诊断层","q":"中国十四个土纲有哪些？","a":["有机土、人为土、灰土、火山灰土、铁铝土、变性土、干旱土、盐成土、潜育土、均腐土、富铁土、淋溶土、雏形土、新成土"]},{"id":"card-096","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"四个主要土纲","q":"富铁土的分布、对应土类、富铝化程度和诊断特性是什么？","a":["亚热带湿润区，对应红壤、赤红壤","中等富铝化，诊断特性为低活性富铁层","酸性，盐基不饱和，保肥弱"]},{"id":"card-097","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"四个主要土纲","q":"铁铝土的分布、对应土类、富铝化程度和诊断层是什么？","a":["热带地区，对应砖红壤","富铝化更强，诊断层为铁铝层","质地黏重，酸性强，养分贫乏"]},{"id":"card-098","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"四个主要土纲","q":"均腐土的分布、对应土类、主导过程和诊断层是什么？","a":["温带半湿润半干旱区，对应黑土、黑钙土","腐殖质累积，诊断层为暗沃表层","中性至微酸性，盐基饱和度高，自然肥力高"]},{"id":"card-099","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"四个主要土纲","q":"干旱土的分布、主导过程、诊断层和农业注意事项是什么？","a":["干旱半干旱区","钙化，诊断层为钙积层","碱性，有机质低","农业需灌溉并防次生盐渍化"]},{"id":"card-100","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"四个主要土纲","q":"富铁土、铁铝土、均腐土、干旱土横向比较的三个指标分别是什么？","a":["富铝化程度：铁铝土＞富铁土","有机质积累：均腐土最强","碳酸钙聚集：干旱土最明显"]},{"id":"card-101","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"红壤专题","q":"红壤的分布范围是什么？在铁铝土纲中地位如何？","a":["中亚热带地带性土壤，大致北纬 25°—31°","是铁铝土纲中分布最广的土类"]},{"id":"card-102","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"红壤专题","q":"红壤的成土条件有哪些？","a":["中亚热带湿热季风气候，年均温 16—20℃，≥10℃积温 5000—6500℃，年降水 800—2000 毫米，雨热同期","常绿阔叶林","低山丘陵岗地","第四纪红色黏土和花岗岩、红砂岩、千枚岩风化物"]},{"id":"card-103","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"红壤专题","q":"红壤的两个主导过程是什么？","a":["脱硅富铝化分三步：脱盐基、脱硅、铁铝富集","生物富集使养分归还表层，但高温高湿分解快，腐殖质层薄"]},{"id":"card-104","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"红壤专题","q":"红壤的剖面构型是什么？网纹层有什么特征？","a":["腐殖质层—铁铝淀积层—网纹层","网纹层红白相间"]},{"id":"card-105","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"红壤专题","q":"红壤的理化性质有哪些？","a":["有机质低、质地黏重、酸性至强酸性（潜性酸以铝为主）、盐基饱和度低、阳离子交换量小、保肥弱（“黏而不肥”）、有效磷缺乏、胶体以可变电荷为主"]},{"id":"card-106","ch":"第六章 类型与分布","sec":"第一节 主要土纲与红壤","entry":"红壤专题","q":"红壤的改良与利用措施有哪些？","a":["施石灰、施钙镁磷肥、秸秆还田/种绿肥/增施有机肥、等高耕作与水平梯田、客土掺沙、修塘坝灌溉、发展亚热带经济林木与立体农业"]},{"id":"card-107","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"其他常见土壤","q":"湿成土有哪三种情形？","a":["沼泽土：长期积水，潜育层可在上部","潮土与草甸土：上部潴育斑纹，下部底潜育","黑土：潜育只在底部"]},{"id":"card-108","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"其他常见土壤","q":"灰土的环境、过程和剖面特征是什么？","a":["寒温带针叶林冷湿","灰化过程，具有漂白层和灰化淀积层","强酸性"]},{"id":"card-109","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"其他常见土壤","q":"淋溶土的环境、过程和剖面特征是什么？","a":["温带至北亚热带湿润区森林土壤","黏化过程，具有黏化淀积层","无强烈富铝化"]},{"id":"card-110","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"中国土壤分布","q":"土壤水平地带性的总体规律是什么？","a":["由气候和生物控制，表现为南北和东西两个方向的分异","随纬度升高，富铝化减弱、淋溶减弱、钙化增强，颜色由红变黑再变灰"]},{"id":"card-111","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"中国土壤分布","q":"东部湿润半湿润地区自南向北的土壤序列是什么？","a":["砖红壤—赤红壤—红壤和黄壤—黄棕壤—棕壤和褐土—暗棕壤—漂灰土"]},{"id":"card-112","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"中国土壤分布","q":"温带干旱半干旱地区自东向西的土壤序列是什么？","a":["暗棕壤—黑土—黑钙土—栗钙土—棕钙土—灰漠土—灰棕漠土"]},{"id":"card-113","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"中国土壤分布","q":"青藏高原主要的高山土壤系列有哪些？","a":["高山草甸土、高山草原土、高山寒漠土等"]},{"id":"card-114","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"中国土壤分布","q":"土壤垂直地带性规律是什么？中亚热带山地垂直带谱是什么？","a":["同一山体随海拔升高土壤有规律更替，带谱取决于基带土壤和山体高度","中亚热带山地：红壤—黄壤—黄棕壤—棕壤—草甸土"]},{"id":"card-115","ch":"第六章 类型与分布","sec":"第二节 其他土壤与分布","entry":"中国土壤分布","q":"地方性分布受哪些因素影响？各有哪些实例？","a":["地形：洼地发育沼泽土","母质、水文：干旱区地下水高易发育盐土，河流冲积物发育潮土","人为活动：长期水耕形成水稻土","韶关学院校园属中亚热带丘陵，地带性土壤为红壤"]},{"id":"card-116","ch":"第七章 贯穿主线","sec":"第一节 两条主线","entry":"物质与化学性质链","q":"物质与化学性质链是什么？它串起哪些内容？","a":["黏土矿物→胶体电荷→阳离子交换量→盐基饱和度→酸碱性、保肥能力","串起高岭石与蒙脱石、同晶替代、永久与可变电荷、阳离子交换力、盐基饱和度、红壤酸性及“黏而不肥”"]},{"id":"card-117","ch":"第七章 贯穿主线","sec":"第一节 两条主线","entry":"形成与分类链","q":"形成与分类链是什么？它串起哪些内容？","a":["成土条件（母质、气候、生物、地形、时间）→成土过程→特征土层与剖面→土壤性质→分类与分布","串起五大成土因素、八大成土过程、发生层、诊断层、发生分类与系统分类、水平和垂直地带性"]},{"id":"card-118","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"质地对比：砂质土、黏质土、壤质土各有什么特点？","a":["砂质土通气透水快、升温快，属热性土，保水保肥差","黏质土保水保肥强，但通气差、升温慢，属冷性土","壤质土水、气、热、肥协调，是农业生产最理想的质地"]},{"id":"card-119","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"黏土矿物对比：高岭石、蒙脱石、伊利石有什么差异？","a":["高岭石：1:1 型，阳离子交换量约 3—15，胀缩性弱，分布南方热带、亚热带红壤","蒙脱石：2:1 型膨胀型，约 80—120，胀缩性强，分布东北、华北和西北","伊利石：2:1 型非膨胀型，约 15—60，胀缩性中等，分布华北及半干旱区"]},{"id":"card-120","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"土壤水分形态对比：吸湿水、膜状水、毛管水、重力水有什么区别？","a":["吸湿水：植物完全不能利用","膜状水：利用一部分且极慢","毛管水：植物吸水主要来源","重力水：短期可利用，长期滞留渍水缺氧"]},{"id":"card-121","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"孔隙类型：非活性孔隙、毛管孔隙、通气孔隙分别是什么？","a":["三类孔隙为非活性孔隙、毛管孔隙、通气孔隙","黏质土细小孔隙多通气差","砂质土通气孔隙多但漏水漏肥"]},{"id":"card-122","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"电荷类型：永久电荷与可变电荷有什么区别？","a":["永久电荷来自晶格内部的同晶替代，不随酸碱度变化，主要载体 2:1 型黏土矿物","可变电荷来自表面羟基的解离或质子化，随酸碱度变化，主要载体高岭石和铁铝氧化物"]},{"id":"card-123","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"酸度类型：活性酸与潜性酸有什么区别？","a":["活性酸：溶液中游离氢离子所表现酸度，数量少但直接危害根系","潜性酸：胶体表面吸附的氢离子和铝离子所代表的酸度，数量大，是土壤酸度主体，包括交换性酸和水解性酸"]},{"id":"card-124","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"分类思路：发生分类与系统分类有什么区别？","a":["发生分类以成土过程为依据，偏定性或半定量，代表为中国土壤发生分类","系统分类以诊断层和诊断特性为依据，依靠定量指标判定，代表为美国土壤系统分类与中国土壤系统分类"]},{"id":"card-125","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必会对比","q":"成土过程辨析：潜育化与潴育化有什么区别？","a":["潜育化：长期积水，土体持续还原，铁锰还原迁移，土体青灰色，形成潜育层，代表沼泽土及潮土底部","潴育化：干湿交替、地下水位周期性升降，铁锰反复氧化还原形成锈纹锈斑和铁锰结核，形成潴育层，代表潮土、草甸土、水稻土"]},{"id":"card-126","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必须默写","q":"默写五大成土因素","a":["母质、气候、生物、地形、时间"]},{"id":"card-127","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必须默写","q":"默写八大成土过程与特征土层","a":["腐殖化—腐殖质层","黏化—黏化层","钙化—钙积层","盐渍化—盐积层","灰化—漂白层和灰化淀积层","富铝化—铁铝淀积层","潜育化—潜育层","潴育化—潴育层"]},{"id":"card-128","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必须默写","q":"默写中国土壤发生分类七级体系","a":["土纲、亚纲、土类、亚类、土属、土种、变种"]},{"id":"card-129","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必须默写","q":"默写中国土壤系统分类十四个土纲","a":["有机土、人为土、灰土、火山灰土、铁铝土、变性土、干旱土、盐成土、潜育土、均腐土、富铁土、淋溶土、雏形土、新成土"]},{"id":"card-130","ch":"第七章 贯穿主线","sec":"第二节 重点对比与默写","entry":"必须默写","q":"默写红壤的成土条件、过程、性质与改良措施","a":["成土条件：中亚热带湿热季风气候、常绿阔叶林、低山丘陵岗地、第四纪红色黏土及花岗岩等风化物","过程：脱硅富铝化（脱盐基、脱硅、铁铝富集）与生物富集","性质：有机质低、质地黏重、酸性至强酸性、盐基饱和度低、阳离子交换量小、保肥弱、有效磷缺乏","改良：施石灰、施钙镁磷肥、秸秆还田/种绿肥/增施有机肥、等高耕作与水平梯田、客土掺沙、修塘坝灌溉、发展亚热带经济林木与立体农业"]},{"id":"card-131","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"土壤与土壤肥力","q":"土壤的定义是什么？","a":["五大成土因素综合作用下形成的自然体，是能生产植物收获的陆地疏松表层，本质特性是土壤肥力"]},{"id":"card-132","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"土壤与土壤肥力","q":"土壤剖面是什么？","a":["地表向下挖掘露出的土壤垂直切面"]},{"id":"card-133","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"土壤与土壤肥力","q":"土壤发生层是什么？","a":["土壤发育过程中物质能量在上下部位转化转移，形成上下不同的层次"]},{"id":"card-134","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"土壤与土壤肥力","q":"土壤肥力是什么？","a":["不间断、相互协调地提供植物生长全过程水分、养分、空气、热量的能力"]},{"id":"card-135","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"土壤与土壤肥力","q":"土壤地理学是什么？","a":["研究土壤与地理环境相互关系的学科，是土壤学与自然地理学的交叉学科"]},{"id":"card-136","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"风化与物质循环","q":"风化作用的定义是什么？","a":["地表岩石在大气、水、温度变化和生物作用下崩解分解的过程，其产物构成成土母质"]},{"id":"card-137","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"风化与物质循环","q":"地质大循环是什么？","a":["岩石风化、搬运、沉积成岩、地壳抬升再风化的循环，周期长，养分总体淋失"]},{"id":"card-138","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"风化与物质循环","q":"生物小循环是什么？","a":["在地质大循环基础上，生物选择性吸收母质矿质元素构成有机体，残体矿化释放归还土壤的过程，实现矿质元素富集和有机质积累，是土壤肥力形成的关键"]},{"id":"card-139","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"有机质转化","q":"土壤腐殖质是什么？","a":["褐色或暗褐色、芳香族结构、多官能团含氮复杂高分子有机化合物"]},{"id":"card-140","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"有机质转化","q":"矿质化过程是什么？","a":["复杂有机物在微生物作用下分解为二氧化碳、水、氨和矿质养分等简单无机化合物并释放能量的过程，是有机质释放养分的过程"]},{"id":"card-141","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"有机质转化","q":"腐殖化过程是什么？","a":["有机质分解产生的简单有机化合物经微生物代谢、合成、聚合，转化为更复杂稳定的高分子有机化合物即腐殖质的过程"]},{"id":"card-142","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"有机质转化","q":"腐殖化系数的定义是什么？","a":["每克新鲜有机质加入土壤一年后转变为腐殖质的克数"]},{"id":"card-143","ch":"附录 核心名词速记","sec":"第一节 基础概念","entry":"有机质转化","q":"矿质化系数的定义是什么？","a":["单位重量新鲜有机质一年后分解为无机物质的克数"]},{"id":"card-144","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"成土过程","q":"黏化过程的定义是什么？","a":["暖湿环境下矿物风化产生黏粒，黏粒原地生成或向下迁移聚集形成黏化层的过程"]},{"id":"card-145","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"成土过程","q":"钙化过程的定义是什么？","a":["干旱半干旱草原地区淋溶较弱，碳酸钙在剖面中下部聚集形成钙积层的过程"]},{"id":"card-146","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"成土过程","q":"盐渍化过程的定义是什么？","a":["干旱低洼区蒸发大于降水，可溶性盐随毛管水上移，蒸发后盐分在表层积聚的过程"]},{"id":"card-147","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"成土过程","q":"灰化过程的定义是什么？","a":["寒温带针叶林冷湿环境下，有机酸螯合淋溶铁铝，二氧化硅残留上层，形成漂白层和灰化淀积层的过程"]},{"id":"card-148","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"成土过程","q":"富铝化过程的定义是什么？","a":["热带亚热带高温多雨条件下，盐基和硅大量淋失、铁铝氧化物相对富集的过程，是红壤形成的主导过程"]},{"id":"card-149","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"成土过程","q":"潜育化过程的定义是什么？","a":["长期积水条件下土体处于还原状态，铁锰还原迁移，土体呈青灰色的过程"]},{"id":"card-150","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"成土过程","q":"潴育化过程的定义是什么？","a":["干湿交替条件下铁锰反复氧化还原迁移淀积，形成锈纹锈斑和铁锰结核的过程"]},{"id":"card-151","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤物理性质","q":"土壤质地的定义和分类是什么？","a":["依据机械组成即各级土粒重量百分含量划分，分为砂质土、壤质土、黏质土"]},{"id":"card-152","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤物理性质","q":"团粒结构体的特征和地位是什么？","a":["近球形、直径 0.25—10 毫米，同时具有通气孔隙和毛管孔隙，是旱地最理想的结构体"]},{"id":"card-153","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤物理性质","q":"土壤容重是什么？数值大小说明什么？","a":["单位体积原状烘干土壤含孔隙的重量，数值越大土壤越紧实"]},{"id":"card-154","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"土壤胶体的定义是什么？","a":["颗粒直径 1—100 纳米范围内带电土壤颗粒与土壤水组成的分散系"]},{"id":"card-155","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"阳离子交换作用的定义和特点是什么？","a":["胶体表面吸附的阳离子与土壤溶液中的阳离子互相交换位置，具有可逆性、等价交换和受质量作用定律支配的特点"]},{"id":"card-156","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"潜性酸的定义是什么？","a":["吸附在胶体表面的氢离子、铝离子所代表的酸度，数量大，是土壤酸度的主体，可转化为活性酸"]},{"id":"card-157","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"原生矿物的定义是什么？举例说明","a":["岩石只经物理风化、化学成分和晶体结构均未改变的成岩矿物，如石英、长石"]},{"id":"card-158","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"次生矿物的定义是什么？","a":["原生矿物经化学风化分解并重新合成的新矿物，是黏粒的主要组成部分"]},{"id":"card-159","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"同晶替代的定义和结果是什么？","a":["矿物结晶时电性相同、半径相近的离子互相替换而晶格不变的现象，能产生永久负电荷"]},{"id":"card-160","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"生物富集过程的定义是什么？","a":["植物从深层吸收养分，以凋落物形式归还表层，补偿淋溶损失的过程"]},{"id":"card-161","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"土壤垂直地带性的定义是什么？","a":["山区土壤随海拔高度变化而发生有规律更替的现象"]},{"id":"card-162","ch":"附录 核心名词速记","sec":"第二节 成土过程与土壤性质","entry":"土壤化学性质","q":"诊断层的定义是什么？","a":["用于识别土壤类型、在性质上有一系列定量规定的特定土层"]},{"id":"card-163","ch":"附录 核心名词速记","sec":"第三节 读图与分析示例","entry":"黑钙土剖面判读","q":"黑钙土剖面自上而下出现哪几个层次？在发生分类上属于什么土？","a":["暗色腐殖质层、黏化层、钙积层、母质层","属于黑钙土"]},{"id":"card-164","ch":"附录 核心名词速记","sec":"第三节 读图与分析示例","entry":"黑钙土剖面判读","q":"黑钙土剖面中暗色腐殖质层和钙积层分别主要来自什么成土过程？","a":["暗色腐殖质层：腐殖质积累过程","钙积层：钙化过程"]},{"id":"card-165","ch":"附录 核心名词速记","sec":"第三节 读图与分析示例","entry":"黑钙土剖面判读","q":"判断为黑钙土的依据是什么？","a":["腐殖质积累形成暗色表层，钙化作用使碳酸钙在剖面中下部聚集成钙积层"]},{"id":"card-166","ch":"附录 核心名词速记","sec":"第三节 读图与分析示例","entry":"红壤分析思路","q":"中亚热带常绿阔叶林下红壤表面现象与矛盾是什么？","a":["水热充足、生物量大，但有机质不丰厚、酸性强、保肥能力有限、磷有效性差"]},{"id":"card-167","ch":"附录 核心名词速记","sec":"第三节 读图与分析示例","entry":"红壤分析思路","q":"从成土条件看，红壤分析要点是什么？","a":["高温多雨、淋溶强烈，植被为常绿阔叶林，母质多为第四纪红色黏土或花岗岩风化物"]},{"id":"card-168","ch":"附录 核心名词速记","sec":"第三节 读图与分析示例","entry":"红壤分析思路","q":"从成土过程看，红壤分析要点是什么？","a":["脱硅富铝化过程强烈，盐基和硅大量淋失","生物富集过程存在，但高温高湿使有机质分解极快，积累少"]},{"id":"card-169","ch":"附录 核心名词速记","sec":"第三节 读图与分析示例","entry":"红壤分析思路","q":"从黏土矿物组成看，红壤分析要点是什么？","a":["以高岭石和铁铝氧化物为主，阳离子交换量小，保肥能力弱，铁铝氧化物强烈固定磷"]}]};
+(function(){
+  var DATA = window.__CARDS_DATA__;
+  var cards = DATA.cards;
+  var known = new Set();
+  try{ var raw = localStorage.getItem('bk-card-known-v1'); if(raw){ JSON.parse(raw).forEach(function(id){ if(typeof id === 'string') known.add(id); }); } }catch(e){}
+  var NOTES_KEY = 'bk-card-notes-v1';
+  var notes = {};
+  try{ var rawNotes = localStorage.getItem(NOTES_KEY); if(rawNotes){ var parsedNotes = JSON.parse(rawNotes); if(parsedNotes && typeof parsedNotes === 'object' && !Array.isArray(parsedNotes)) notes = parsedNotes; } }catch(e){}
+  var filter = 'all';
+  var unknownOnly = false;
+  var shuffled = false;
+  var deck = [];
+  var idx = 0;
+  var flipped = false;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var card = $('card'), stage = $('cardStage'), empty = $('emptyState');
+  var frontCh = $('frontCh'), frontEntry = $('frontEntry'), frontQ = $('frontQ');
+  var backCh = $('backCh'), backEntry = $('backEntry'), backQ = $('backQ'), answer = $('answer');
+  var posText = $('posText'), knownStat = $('knownStat'), barFill = $('barFill'), deckLabel = $('deckLabel');
+  var prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), flipBtn = $('flipBtn'), knownBtn = $('knownBtn');
+  var shuffleBtn = $('shuffleBtn'), unknownBtn = $('unknownBtn'), resetBtn = $('resetBtn');
+  var noteBtn = $('noteBtn'), frontNoteFlag = $('frontNoteFlag');
+  var markBar = $('markBar'), markNoteBtn = $('markNoteBtn');
+  var noteScrim = $('noteScrim'), noteModal = $('noteModal'), noteTitle = $('noteTitle');
+  var noteQuote = $('noteQuote'), noteText = $('noteText'), noteDelete = $('noteDelete');
+  var noteCancel = $('noteCancel'), noteSave = $('noteSave'), cardToast = $('cardToast');
+  var pendingMark = null, noteMode = null, toastTimer = null;
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]; }); }
+  function saveKnown(){ try{ localStorage.setItem('bk-card-known-v1', JSON.stringify([...known])); }catch(e){} }
+  function ensureEntry(cid){
+    if(!notes[cid] || typeof notes[cid] !== 'object' || Array.isArray(notes[cid])) notes[cid] = {note:'', marks:[]};
+    if(typeof notes[cid].note !== 'string') notes[cid].note = '';
+    if(!Array.isArray(notes[cid].marks)) notes[cid].marks = [];
+    return notes[cid];
+  }
+  function getMarks(cid){ var e = notes[cid]; return (e && Array.isArray(e.marks)) ? e.marks : []; }
+  function countNotes(cid){ var e = notes[cid]; if(!e) return 0; return (Array.isArray(e.marks) ? e.marks.length : 0) + (e.note && e.note.trim() ? 1 : 0); }
+  function cardHasNotes(cid){ return countNotes(cid) > 0; }
+  function saveNotes(){
+    try{
+      var clean = {};
+      Object.keys(notes).forEach(function(cid){
+        var e = notes[cid]; if(!e || typeof e !== 'object') return;
+        var ms = Array.isArray(e.marks) ? e.marks.filter(function(m){ return m && typeof m.id === 'string' && m.line >= 0 && m.s >= 0 && m.e > m.s; }) : [];
+        var nt = typeof e.note === 'string' ? e.note.trim() : '';
+        if(ms.length || nt) clean[cid] = {note:nt, marks:ms};
+      });
+      notes = clean;
+      localStorage.setItem(NOTES_KEY, JSON.stringify(clean));
+    }catch(e){}
+  }
+  function newMarkId(){ return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function currentCardId(){ return deck.length && deck[idx] ? deck[idx].id : ''; }
+  function showToast(msg){
+    if(!cardToast) return;
+    cardToast.textContent = msg;
+    cardToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ cardToast.classList.remove('show'); }, 1600);
+  }
+  function clearSelection(){ try{ var s = window.getSelection(); if(s && s.removeAllRanges) s.removeAllRanges(); }catch(e){} }
+  function hideMarkBar(){ if(markBar) markBar.hidden = true; pendingMark = null; }
+  function overlapsSpec(spec, marks){
+    return marks.some(function(m){ return m.line === spec.line && spec.s < m.e && m.s < spec.e; });
+  }
+  function shuffleArray(arr){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+
+  // 章筛选
+  var chCounts = {};
+  cards.forEach(function(c){ chCounts[c.ch] = (chCounts[c.ch] || 0) + 1; });
+  var chapters = DATA.chapters;
+  var chips = $('chapters');
+  function chip(label, val, n){
+    var b = document.createElement('button');
+    b.className = 'chip' + (val === filter ? ' active' : '');
+    b.type = 'button';
+    b.dataset.ch = val;
+    b.setAttribute('aria-pressed', val === filter ? 'true' : 'false');
+    b.innerHTML = '<span>' + esc(label) + '</span><span class="n">' + n + '</span>';
+    b.addEventListener('click', function(){ setFilter(val); });
+    chips.appendChild(b);
+  }
+  chip('全部', 'all', cards.length);
+  chapters.forEach(function(ch){ chip(ch, ch, chCounts[ch] || 0); });
+
+  function syncChips(){
+    [...chips.children].forEach(function(b){
+      var on = b.dataset.ch === filter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setFilter(val){
+    filter = val;
+    shuffled = false;
+    shuffleBtn.textContent = '打乱顺序';
+    syncChips();
+    buildDeck(null);
+  }
+
+  function filteredCards(){
+    var list = cards.filter(function(c){
+      if(filter !== 'all' && c.ch !== filter) return false;
+      if(unknownOnly && known.has(c.id)) return false;
+      return true;
+    });
+    if(shuffled) shuffleArray(list);
+    return list;
+  }
+  function buildDeck(preserveId){
+    var prevId = preserveId || null;
+    deck = filteredCards();
+    idx = 0;
+    flipped = false;
+    if(prevId && deck.length){
+      var found = deck.findIndex(function(c){ return c.id === prevId; });
+      if(found >= 0) idx = found;
+    }
+    render();
+  }
+  function totalKnown(){ var n = 0; cards.forEach(function(c){ if(known.has(c.id)) n++; }); return n; }
+
+  function formatLine(line, lineIdx, marks){
+    var ci = line.indexOf('：');
+    var keyEnd = (ci > 0 && ci <= 14) ? ci + 1 : 0;
+    var ms = (marks || []).filter(function(m){
+      return m && m.id && m.line === lineIdx && m.s >= 0 && m.e <= line.length && m.s < m.e && line.slice(m.s, m.e) === m.text;
+    }).sort(function(a, b){ return a.s - b.s; });
+    function rangeHtml(start, end){
+      if(start >= end) return '';
+      if(keyEnd <= start) return esc(line.slice(start, end));
+      if(end <= keyEnd) return '<span class="a-key">' + esc(line.slice(start, end)) + '</span>';
+      return '<span class="a-key">' + esc(line.slice(start, keyEnd)) + '</span>' + esc(line.slice(keyEnd, end));
+    }
+    var html = '', pos = 0;
+    ms.forEach(function(m){
+      if(m.s < pos) return;
+      if(m.s > pos) html += rangeHtml(pos, m.s);
+      var color = (m.color === 'green' || m.color === 'blue' || m.color === 'note') ? m.color : 'yellow';
+      var cls = 'a-mark ' + color + ((m.note && m.note.trim()) ? ' has-note' : '');
+      html += '<mark class="' + cls + '" data-mark-id="' + esc(m.id) + '" tabindex="0" role="button" title="点击查看或编辑标注">' + rangeHtml(m.s, m.e) + '</mark>';
+      pos = m.e;
+    });
+    html += rangeHtml(pos, line.length);
+    return '<p class="a-line">' + html + '</p>';
+  }
+
+  function paintAnswer(c){
+    answer.innerHTML = c.a.map(function(line, lineIdx){ return formatLine(line, lineIdx, getMarks(c.id)); }).join('');
+    var nc = countNotes(c.id);
+    noteBtn.textContent = nc ? '笔记 ' + nc : '笔记';
+    noteBtn.classList.toggle('has-note', nc > 0);
+    noteBtn.disabled = false;
+    if(frontNoteFlag) frontNoteFlag.hidden = !cardHasNotes(c.id);
+  }
+
+  function render(){
+    var has = deck.length > 0 && idx >= 0 && idx < deck.length;
+    if(!has){
+      stage.hidden = true; stage.style.display = 'none';
+      empty.hidden = false; empty.style.display = 'flex';
+      posText.textContent = '第 0 / 0 张';
+      barFill.style.width = '0%';
+      knownStat.textContent = '已会 ' + totalKnown() + ' / ' + cards.length;
+      deckLabel.textContent = filter === 'all' ? '全部卡片' : filter;
+      prevBtn.disabled = nextBtn.disabled = flipBtn.disabled = knownBtn.disabled = true;
+      knownBtn.setAttribute('aria-pressed', 'false');
+      knownBtn.textContent = '标记为会了';
+      hideMarkBar();
+      if(frontNoteFlag) frontNoteFlag.hidden = true;
+      fillEmpty();
+      return;
+    }
+    stage.hidden = false; stage.style.display = '';
+    empty.hidden = true; empty.style.display = 'none';
+    hideMarkBar();
+    var c = deck[idx];
+    var isKnown = known.has(c.id);
+    card.classList.remove('flipped');
+    flipped = false;
+    frontCh.textContent = c.ch;
+    backCh.textContent = c.ch;
+    frontEntry.textContent = c.entry;
+    backEntry.textContent = c.sec + ' · ' + c.entry;
+    frontQ.textContent = c.q;
+    backQ.textContent = c.q;
+    paintAnswer(c);
+    card.classList.toggle('is-known', isKnown);
+    card.setAttribute('aria-label', '问题卡片：' + c.q + '，点击翻面查看答案');
+    card.dataset.cardId = c.id;
+    deckLabel.textContent = (filter === 'all' ? '全部卡片' : filter) + (unknownOnly ? ' · 只看未会' : '');
+    posText.textContent = '第 ' + (idx + 1) + ' / ' + deck.length + ' 张';
+    barFill.style.width = (((idx + 1) / deck.length) * 100).toFixed(2) + '%';
+    knownStat.textContent = '已会 ' + totalKnown() + ' / ' + cards.length;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === deck.length - 1;
+    flipBtn.disabled = false;
+    knownBtn.disabled = false;
+    knownBtn.setAttribute('aria-pressed', isKnown ? 'true' : 'false');
+    knownBtn.textContent = isKnown ? '已会 ✓ 点击取消' : '标记为会了';
+  }
+
+  function fillEmpty(){
+    var box = empty;
+    if(unknownOnly){
+      box.innerHTML = '<h2>这一组都标记为会了</h2><p>可以取消「只看未会」继续复习，或者重置已会标记重新开始。</p>' +
+        '<div class="empty-actions"><button type="button" class="tool-btn" id="showAllBtn">显示全部</button><button type="button" class="tool-btn subtle" id="emptyResetBtn">重置已会</button></div>';
+      $('showAllBtn').addEventListener('click', function(){ setUnknownOnly(false); });
+      $('emptyResetBtn').addEventListener('click', resetKnown);
+    } else {
+      box.innerHTML = '<h2>没有卡片</h2><p>当前筛选下没有可显示的卡片。</p>';
+    }
+  }
+
+  function flip(){
+    if(!deck.length) return;
+    hideMarkBar();
+    flipped = !flipped;
+    card.classList.toggle('flipped', flipped);
+    card.setAttribute('aria-label', (flipped ? '答案卡片：' : '问题卡片：') + deck[idx].q + '，点击翻' + (flipped ? '回问题' : '面查看答案'));
+  }
+  function go(delta){
+    if(!deck.length) return;
+    var ni = idx + delta;
+    if(ni < 0 || ni >= deck.length) return;
+    idx = ni;
+    render();
+  }
+  function toggleKnown(){
+    if(!deck.length) return;
+    var c = deck[idx];
+    if(known.has(c.id)){
+      known.delete(c.id);
+      saveKnown();
+      render();
+      return;
+    }
+    known.add(c.id);
+    saveKnown();
+    if(unknownOnly){
+      // 只看未会时，标记后从当前牌堆移除并停在下一张（若已到末尾则退回上一张）
+      deck = deck.filter(function(x){ return !known.has(x.id); });
+      if(idx >= deck.length) idx = deck.length - 1;
+      flipped = false;
+      render();
+      return;
+    }
+    // 正常牌堆：标记为会了后自动移到下一张（已是最后一张则留在当前）
+    if(idx < deck.length - 1) idx += 1;
+    flipped = false;
+    render();
+  }
+  function setUnknownOnly(on){
+    unknownOnly = !!on;
+    unknownBtn.setAttribute('aria-pressed', unknownOnly ? 'true' : 'false');
+    buildDeck(null);
+  }
+  function resetKnown(){
+    if(!known.size) return;
+    if(!window.confirm('清空所有「已会」标记？')) return;
+    known.clear();
+    saveKnown();
+    buildDeck(null);
+  }
+  function toggleShuffle(){
+    shuffled = !shuffled;
+    shuffleBtn.textContent = shuffled ? '恢复原序' : '打乱顺序';
+    buildDeck(deck[idx] && deck[idx].id);
+  }
+
+  function closestLine(node){
+    if(!node) return null;
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    return (el && el.closest) ? el.closest('.a-line') : null;
+  }
+  function offsetInLine(lineEl, node, offset){
+    var r = document.createRange();
+    r.selectNodeContents(lineEl);
+    try{ r.setEnd(node, offset); }catch(e){ return 0; }
+    return r.toString().length;
+  }
+  function selectionSpec(){
+    var sel = window.getSelection();
+    if(!sel || !sel.rangeCount || sel.isCollapsed) return null;
+    var range = sel.getRangeAt(0);
+    if(!answer.contains(range.commonAncestorContainer)) return null;
+    var lineEl = closestLine(range.startContainer);
+    var endLineEl = closestLine(range.endContainer);
+    if(!lineEl || lineEl !== endLineEl) return null;
+    var s = offsetInLine(lineEl, range.startContainer, range.startOffset);
+    var e = offsetInLine(lineEl, range.endContainer, range.endOffset);
+    if(s > e){ var t = s; s = e; e = t; }
+    var lineText = lineEl.textContent;
+    while(s < e && /\s/.test(lineText[s])) s++;
+    while(e > s && /\s/.test(lineText[e - 1])) e--;
+    if(e <= s) return null;
+    var all = Array.prototype.slice.call(answer.querySelectorAll('.a-line'));
+    var lineIdx = all.indexOf(lineEl);
+    if(lineIdx < 0) return null;
+    return {line:lineIdx, s:s, e:e, text:lineText.slice(s, e)};
+  }
+  function showSelectionBar(){
+    if(!card.classList.contains('flipped') || !deck.length) return;
+    var sel = window.getSelection();
+    if(!sel || !sel.rangeCount) return;
+    var spec = selectionSpec();
+    if(!spec){ hideMarkBar(); return; }
+    pendingMark = spec;
+    var rect = sel.getRangeAt(0).getBoundingClientRect();
+    if(!rect || (!rect.width && !rect.height)){ hideMarkBar(); return; }
+    markBar.hidden = false;
+    var bw = markBar.offsetWidth || 190, bh = markBar.offsetHeight || 36;
+    var cx = Math.max(bw / 2 + 8, Math.min(innerWidth - bw / 2 - 8, rect.left + rect.width / 2));
+    var top = rect.top - bh - 10;
+    if(top < 8) top = Math.min(innerHeight - bh - 8, rect.bottom + 10);
+    markBar.style.left = Math.round(cx) + 'px';
+    markBar.style.top = Math.round(top) + 'px';
+  }
+  function scheduleSelectionCheck(){ setTimeout(showSelectionBar, 20); }
+  function refreshAnswer(){ if(deck.length && deck[idx]) paintAnswer(deck[idx]); }
+  function addHighlight(color){
+    if(!pendingMark){ hideMarkBar(); return; }
+    var spec = pendingMark;
+    var entry = ensureEntry(currentCardId());
+    if(overlapsSpec(spec, entry.marks)){ hideMarkBar(); clearSelection(); showToast('这段文字已有标注'); return; }
+    entry.marks.push({id:newMarkId(), line:spec.line, s:spec.s, e:spec.e, text:spec.text, color:color, note:''});
+    saveNotes(); hideMarkBar(); clearSelection(); refreshAnswer();
+    showToast('已添加高亮，点击可写批注');
+  }
+  function startMarkNote(){
+    if(!pendingMark) return;
+    var spec = pendingMark;
+    var cid = currentCardId();
+    if(overlapsSpec(spec, getMarks(cid))){ hideMarkBar(); clearSelection(); showToast('这段文字已有标注'); return; }
+    hideMarkBar(); clearSelection();
+    openNoteDialog({kind:'mark-new', cardId:cid, spec:spec, color:'note', title:'给这段文字写批注', quote:spec.text, value:'', canDelete:false});
+  }
+  function findMark(cid, mid){
+    var ms = getMarks(cid);
+    for(var i = 0; i < ms.length; i++) if(ms[i].id === mid) return ms[i];
+    return null;
+  }
+  function openNoteDialog(mode){
+    noteMode = mode;
+    noteTitle.textContent = mode.title || '答案笔记';
+    if(mode.quote){ noteQuote.hidden = false; noteQuote.textContent = '“' + mode.quote + '”'; }
+    else { noteQuote.hidden = true; noteQuote.textContent = ''; }
+    noteText.value = mode.value || '';
+    noteDelete.hidden = !mode.canDelete;
+    noteDelete.textContent = mode.deleteLabel || '删除标注';
+    noteScrim.hidden = false;
+    setTimeout(function(){
+      try{ noteText.focus(); noteText.setSelectionRange(noteText.value.length, noteText.value.length); }catch(e){}
+    }, 20);
+  }
+  function closeNoteDialog(){ noteScrim.hidden = true; noteMode = null; }
+  function openCardNote(){
+    if(!deck.length) return;
+    var cid = deck[idx].id;
+    var e = notes[cid] || {note:'', marks:[]};
+    hideMarkBar(); clearSelection();
+    openNoteDialog({kind:'card', cardId:cid, title:'本张答案笔记', quote:'', value:e.note || '', canDelete:!!(e.note && e.note.trim()), deleteLabel:'清除笔记'});
+  }
+  function openMarkEdit(mid){
+    var cid = currentCardId();
+    var m = findMark(cid, mid);
+    if(!m) return;
+    hideMarkBar(); clearSelection();
+    openNoteDialog({kind:'mark-edit', cardId:cid, markId:mid, title:'答案批注', quote:m.text, value:m.note || '', canDelete:true, deleteLabel:'删除标注'});
+  }
+  function saveNoteDialog(){
+    if(!noteMode) return;
+    var val = noteText.value.trim();
+    var cid = noteMode.cardId;
+    if(noteMode.kind === 'card'){
+      var e = ensureEntry(cid); e.note = val; saveNotes(); closeNoteDialog(); refreshAnswer();
+      showToast(val ? '笔记已保存' : '笔记已清除');
+    } else if(noteMode.kind === 'mark-new'){
+      var spec = noteMode.spec;
+      var entry = ensureEntry(cid);
+      entry.marks.push({id:newMarkId(), line:spec.line, s:spec.s, e:spec.e, text:spec.text, color:'note', note:val});
+      saveNotes(); closeNoteDialog(); refreshAnswer();
+      showToast(val ? '批注已保存' : '已添加标注');
+    } else if(noteMode.kind === 'mark-edit'){
+      var m = findMark(cid, noteMode.markId);
+      if(m) m.note = val;
+      saveNotes(); closeNoteDialog(); refreshAnswer();
+      showToast(val ? '批注已更新' : '批注已清除');
+    }
+  }
+  function deleteFromDialog(){
+    if(!noteMode) return;
+    var cid = noteMode.cardId;
+    if(noteMode.kind === 'card'){
+      var e = notes[cid];
+      if(e) e.note = '';
+      saveNotes(); closeNoteDialog(); refreshAnswer(); showToast('笔记已清除');
+    } else if(noteMode.kind === 'mark-edit'){
+      var entry = ensureEntry(cid);
+      entry.marks = entry.marks.filter(function(m){ return m.id !== noteMode.markId; });
+      saveNotes(); closeNoteDialog(); refreshAnswer(); showToast('标注已删除');
+    } else {
+      closeNoteDialog();
+    }
+  }
+
+  card.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('#noteBtn, #answer, .a-mark')) return;
+    var sel = window.getSelection();
+    if(sel && !sel.isCollapsed && sel.toString().trim()) return;
+    flip();
+  });
+  noteBtn.addEventListener('click', function(e){ e.stopPropagation(); openCardNote(); });
+  answer.addEventListener('click', function(e){
+    e.stopPropagation();
+    var mk = e.target && e.target.closest ? e.target.closest('.a-mark') : null;
+    if(mk) openMarkEdit(mk.dataset.markId);
+  });
+  answer.addEventListener('mouseup', scheduleSelectionCheck);
+  answer.addEventListener('touchend', scheduleSelectionCheck);
+  answer.addEventListener('keydown', function(e){
+    var mk = e.target && e.target.closest ? e.target.closest('.a-mark') : null;
+    if(mk && (e.key === 'Enter' || e.key === ' ')){
+      e.preventDefault(); e.stopPropagation(); openMarkEdit(mk.dataset.markId);
+    }
+  });
+  markBar.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  [].slice.call(markBar.querySelectorAll('.mark-swatch')).forEach(function(btn){
+    btn.addEventListener('click', function(){ addHighlight(btn.dataset.color); });
+  });
+  markNoteBtn.addEventListener('click', startMarkNote);
+  noteSave.addEventListener('click', saveNoteDialog);
+  noteCancel.addEventListener('click', closeNoteDialog);
+  noteDelete.addEventListener('click', deleteFromDialog);
+  noteScrim.addEventListener('mousedown', function(e){ if(e.target === noteScrim) closeNoteDialog(); });
+  noteModal.addEventListener('mousedown', function(e){ e.stopPropagation(); });
+  noteText.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); closeNoteDialog(); }
+    else if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); e.stopPropagation(); saveNoteDialog(); }
+  });
+  document.addEventListener('mousedown', function(e){
+    if(markBar.hidden || markBar.contains(e.target)) return;
+    if(e.target && e.target.closest && e.target.closest('#answer')) return;
+    hideMarkBar();
+  });
+  window.addEventListener('scroll', hideMarkBar, true);
+  window.addEventListener('resize', hideMarkBar);
+  document.addEventListener('selectionchange', function(){
+    if(markBar.hidden) return;
+    var sel = window.getSelection();
+    if(!sel || !sel.rangeCount || sel.isCollapsed || !sel.toString().trim()) hideMarkBar();
+  });
+  flipBtn.addEventListener('click', flip);
+  prevBtn.addEventListener('click', function(){ go(-1); });
+  nextBtn.addEventListener('click', function(){ go(1); });
+  knownBtn.addEventListener('click', toggleKnown);
+  shuffleBtn.addEventListener('click', toggleShuffle);
+  unknownBtn.addEventListener('click', function(){ setUnknownOnly(!unknownOnly); });
+  resetBtn.addEventListener('click', resetKnown);
+  $('showAllCount') && ($('showAllCount').textContent = cards.length);
+  document.addEventListener('keydown', function(e){
+    if(!noteScrim.hidden){
+      if(e.key === 'Escape'){ e.preventDefault(); closeNoteDialog(); }
+      return;
+    }
+    if(e.key === 'Escape' && !markBar.hidden){ e.preventDefault(); hideMarkBar(); clearSelection(); return; }
+    if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(e.key === ' ' || e.code === 'Space'){
+      if(e.target && e.target.closest && e.target.closest('button, .a-mark')) return;
+      e.preventDefault(); flip();
+    } else if(e.key === 'ArrowLeft'){
+      e.preventDefault(); go(-1);
+    } else if(e.key === 'ArrowRight'){
+      e.preventDefault(); go(1);
+    }
+  });
+
+  // 主题
+  var themeBtn = $('themeBtn');
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    themeBtn.textContent = t === 'dark' ? '浅色模式' : '深色模式';
+  }
+  var savedTheme = 'light';
+  try{ savedTheme = localStorage.getItem('bk-card-theme') || 'light'; }catch(e){}
+  applyTheme(savedTheme);
+  themeBtn.addEventListener('click', function(){
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try{ localStorage.setItem('bk-card-theme', next); }catch(e){}
+  });
+
+  // 初始化
+  buildDeck(null);
+})();
+</script>
+</body>
+</html>
