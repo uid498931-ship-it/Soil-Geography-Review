@@ -4,6 +4,7 @@
 - **板块清单（提纲提炼版）**：https://uid498931-ship-it.github.io/Soil-Geography-Review/blocks.html
 - **抽认卡（板块清单配套）**：https://uid498931-ship-it.github.io/Soil-Geography-Review/cards.html
 - 旧考点清单（保留，不再修改）：https://uid498931-ship-it.github.io/Soil-Geography-Review/
+- **考点复习站（速记 + 记忆卡 + 自测题错题本）**：https://uid498931-ship-it.github.io/Soil-Geography-Review/station/
 
 ## 提纲清单（`outline.html`）
 
@@ -31,6 +32,14 @@
 - 单文件页面（96,840 字节），所有 CSS/JS 均内联，零外部请求，断网可用；SHA256 `6b3832912169e69ed4cf9eb4791748826fe8fd5ff60d59f4244be5895f6b1bc0`。
 - 功能：章节筛选、点击或空格 3D 翻面、上一张/下一张（←/→）、打乱顺序/恢复原序、只看未会、已会标记与取消、重置已会、进度与已会统计、深浅色、手机竖屏适配；已会标记保存在浏览器本地（`bk-card-known-v1`），主题保存在 `bk-card-theme`，前缀 `bk-card-*` 与其他页面隔离。
 - 答案笔记标注：选中答案文字可加黄/绿/蓝高亮或写批注，点击高亮可编辑批注/删除标注；卡面「笔记」按钮可写整题笔记并显示数量；点击答案区域及选字后松开不会翻面；笔记保存在 `bk-card-notes-v1`，刷新后保留。
+
+## 考点复习站（`station/index.html`，原 Soil-Geography-Review-Station 并入）
+
+- **在线访问**：https://uid498931-ship-it.github.io/Soil-Geography-Review/station/
+- 内容：15 章 / 45 节考点速记与易混辨析、153 张间隔记忆卡（记得 / 模糊 / 忘记）、198 道自测题（随堂速测、章节自测、易混专项、错题重练、100 分整卷模拟）、30 条术语速查；含知识网络导图、聚焦、逐点记忆分点、选中文字笔记批注、术语点击释义、挖空记忆、四档字号与深浅色主题。
+- 单文件页面（762,269 字节），所有 CSS/JS/图形均内联，零外部请求，断网可用；SHA256 `ecbfc66247928baf9ae3647de23a734fd575675ea35a687f1ee026beb06d0d95`。
+- 本地存储前缀 `soilgeo-v1:*`，与 `sg-*`、`so-*`、`bk-*` 隔离，互不覆盖；不含 API Key / Token。
+- 说明：本页为独立手写模板，与上面四页模板不同，因此放在 `station/` 子路径；原独立仓库 `Soil-Geography-Review-Station` 已并入此子路径，不再单独维护。
 
 ## 旧考点清单（`index.html`，保留不动）
 
